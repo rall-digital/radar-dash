@@ -1005,11 +1005,12 @@ export function pendingHolds(pending, value, now) {
 
 /** The line under the dial: what the appliance is doing, from its own broadcasts. */
 export function fireplaceStatus({ burning, hot, fanRunning, timerRemaining, receiving } = {}) {
-  if (receiving && receiving.state === 'off') return 'Fireplace offline';
+  // Short by design: this line sits in the dial, which the temperature knob overlaps on the right.
+  if (receiving && receiving.state === 'off') return 'Offline';
   const parts = [burning?.state === 'on' ? 'Burning' : 'Off'];
   const mins = num(timerRemaining?.state);
-  if (mins !== null && mins > 0) parts.push(`${Math.round(mins)} min left`);
-  if (fanRunning?.state === 'on') parts.push('Fan running');
+  if (mins !== null && mins > 0) parts.push(`${Math.round(mins)}m`);
+  if (fanRunning?.state === 'on') parts.push('Fan on');
   if (hot?.state === 'on') parts.push('Hot');
   return parts.join(' · ');
 }

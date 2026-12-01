@@ -83,10 +83,10 @@ test('fireplaceStatus: burning, timer, fan and hot from the broadcasts; offline 
   const burning = st('on');
   assert.equal(
     fireplaceStatus({ burning, fanRunning: st('on'), timerRemaining: st('42'), receiving: st('on') }),
-    'Burning · 42 min left · Fan running',
+    'Burning · 42m · Fan on',
   );
   assert.equal(fireplaceStatus({ burning: st('off'), receiving: st('on') }), 'Off');
-  assert.equal(fireplaceStatus({ burning, receiving: st('off') }), 'Fireplace offline');
+  assert.equal(fireplaceStatus({ burning, receiving: st('off') }), 'Offline');
   assert.equal(fireplaceStatus({}), 'Off', 'nothing wired: still a line');
   assert.equal(fireplaceStatus({ burning, hot: st('on') }), 'Burning · Hot');
   assert.equal(fireplaceStatus({ burning, timerRemaining: st('0') }), 'Burning', 'zero minutes is not a timer');
