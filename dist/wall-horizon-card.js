@@ -330,6 +330,8 @@ const SHEET_CSS = `
   .d-step:disabled { opacity: .35; }
   .sh-dial[data-live="false"] svg, .sh-dial[data-live="false"] .d-num { opacity: .45; }
   .d-num.dim { opacity: .45; }
+  /* Three fireplace facts are longer than a room's mode line: one step down keeps it clear of the knob. */
+  .d-status.fire { font-size: 25px; }
   .sh-col { left: 700px; top: 170px; width: 540px; pointer-events: auto; }
   /* A hidden row must not keep its grid/flex display: the class rules above would win over [hidden]. */
   .sh-col [hidden] { display: none; }
@@ -1436,6 +1438,7 @@ class WallHorizonCard extends (globalThis.HTMLElement ?? class {}) {
       e.dNowT.setAttribute('y', (q.y - p.y).toFixed(1));
     }
     e.dRing.classList.toggle('sending', !!v.c.temp.pending);
+    e.dStatus.classList.toggle('fire', zone.kind === 'fireplace');
     // The fireplace is its own sheet: same dial, its own four chip rows. The room markup is left alone.
     const fire = zone.kind === 'fireplace';
     for (const el of [e.shName, e.shLblMode, e.shModes, e.shLblFan, e.shFans]) el.hidden = fire;

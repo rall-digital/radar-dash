@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2
+
+- Horizon fireplace sheet: the dial's status line is shortened ("Burning · 22m · Fan on") and set a step smaller
+  on the fireplace sheet, so it no longer runs under the temperature knob or clips at the dial edge.
+
 ## 1.4.1
 
 - Horizon fireplace sheet: a row is drawn only when it has chips, so an unconfigured or unavailable flame, fan or
